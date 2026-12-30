@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import "./cart.css";
+import "./Cart.css";
 import {
   clearCart,
   decreaseQuantity,
