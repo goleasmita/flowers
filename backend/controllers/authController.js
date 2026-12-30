@@ -1,46 +1,55 @@
 import { comparePassword, hashPassword } from "../helpers/userHelper.js";
 import userModel from "../models/userModel.js";
 import JWT from "jsonwebtoken";
+import productModel from "../models/productModel.js";
 
 export const registerController = async (req, res) => {
   try {
     const { name, email, password, address, phone } = req.body;
+
     if (!name || !email || !password || !address || !phone) {
-      return res.send({
+      return res.status(400).json({
         success: false,
         message: "All fields are required",
       });
     }
 
     const existingUser = await userModel.findOne({ email });
+
     if (existingUser) {
-      return res.status(404).send({
+      return res.status(409).json({
         success: false,
-        message: "Already registered plz login",
+        message: "Already registered. Please login.",
       });
     }
 
     const hashedPassword = await hashPassword(password);
 
-    const user = await userModel({
+    const user = await userModel.create({
       name,
       email,
       password: hashedPassword,
       address,
       phone,
-    }).save();
+    });
 
-    res.status(201).send({
+    return res.status(201).json({
       success: true,
-      message: "SuccessFully registered ",
-      user,
+      message: "Successfully registered",
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        address: user.address,
+        phone: user.phone,
+      },
     });
   } catch (error) {
-    console.log(error);
-    return res.status(500).send({
-      success: true,
+    console.error("Registration error:", error);
+
+    return res.status(500).json({
+      success: false,
       message: "Error in registration",
-      error,
     });
   }
 };
@@ -48,28 +57,29 @@ export const registerController = async (req, res) => {
 export const loginController = async (req, res) => {
   try {
     const { email, password } = req.body;
+
     if (!email || !password) {
-      return res.send({
+      return res.status(400).json({
         success: false,
         message: "Invalid email or password",
       });
     }
 
     const user = await userModel.findOne({ email });
+
     if (!user) {
-      return res.status(404).send({
+      return res.status(401).json({
         success: false,
-        message: "Not registered yet plz login",
+        message: "Invalid email or password",
       });
     }
 
-    //mathc pass
-
     const match = await comparePassword(password, user.password);
+
     if (!match) {
-      res.status(404).send({
+      return res.status(401).json({
         success: false,
-        message: "Incorrect password",
+        message: "Invalid email or password",
       });
     }
 
@@ -79,9 +89,9 @@ export const loginController = async (req, res) => {
       { expiresIn: "7d" },
     );
 
-    res.status(201).send({
+    return res.status(200).json({
       success: true,
-      message: "Successfully login",
+      message: "Successfully logged in",
       user: {
         _id: user._id,
         name: user.name,
@@ -93,9 +103,10 @@ export const loginController = async (req, res) => {
       token,
     });
   } catch (error) {
-    console.log(error);
-    res.status(500).send({
-      succes: false,
+    console.error("Login error:", error);
+
+    return res.status(500).json({
+      success: false,
       message: "Error in login",
     });
   }
@@ -106,8 +117,6 @@ export const testController = async (req, res) => {
     message: "Protected Route",
   });
 };
-
-
 
 export const getUsersController = async (req, res) => {
   try {
@@ -222,6 +231,145 @@ export const createUserController = async (req, res) => {
       success: false,
       message: "Error while creating user",
       error,
+    });
+  }
+};
+
+// GET LOGGED-IN USER WISHLIST
+
+export const getWishlistController = async (req, res) => {
+  try {
+    const user = await userModel.findById(req.user._id).populate("wishlist");
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      wishlist: user.wishlist,
+    });
+  } catch (error) {
+    console.error("Get wishlist error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Error fetching wishlist",
+    });
+  }
+};
+
+// ADD PRODUCT TO WISHLIST
+
+export const addWishlistController = async (req, res) => {
+  try {
+    const { productId } = req.params;
+
+    const product = await productModel.findById(productId);
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    const user = await userModel.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    if (user.wishlist.some((id) => id.toString() === productId)) {
+      return res.status(200).json({
+        success: true,
+        message: "Product already in wishlist",
+      });
+    }
+
+    user.wishlist.push(productId);
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Product added to wishlist",
+    });
+  } catch (error) {
+    console.error("Add wishlist error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Error adding product to wishlist",
+    });
+  }
+};
+
+// REMOVE PRODUCT FROM WISHLIST
+
+export const removeWishlistController = async (req, res) => {
+  try {
+    const { productId } = req.params;
+
+    const user = await userModel.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    user.wishlist = user.wishlist.filter((id) => id.toString() !== productId);
+
+    await user.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "Product removed from wishlist",
+    });
+  } catch (error) {
+    console.error("Remove wishlist error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Error removing product from wishlist",
+    });
+  }
+};
+
+// ADMIN: VIEW A PARTICULAR CUSTOMER'S WISHLIST
+
+export const getCustomerWishlistController = async (req, res) => {
+  try {
+    const customer = await userModel
+      .findById(req.params.id)
+      .select("-password")
+      .populate("wishlist");
+
+    if (!customer) {
+      return res.status(404).json({
+        success: false,
+        message: "Customer not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      customer,
+      wishlist: customer.wishlist,
+    });
+  } catch (error) {
+    console.error("Customer wishlist error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Error fetching customer wishlist",
     });
   }
 };

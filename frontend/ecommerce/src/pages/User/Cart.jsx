@@ -9,6 +9,7 @@ import {
   removeFromCart,
 } from "../../app/cartSlice";
 import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
 
 export default function Cart() {
   const dispatch = useDispatch();
@@ -38,7 +39,7 @@ export default function Cart() {
 
           <button
             className="continue-shopping-btn"
-            onClick={() => (window.location.href = "/products")}>
+            onClick={() => navigate("/products")}>
             Continue Shopping
           </button>
         </div>
@@ -65,7 +66,7 @@ export default function Cart() {
               {/* Product Image */}
               <div className="cart-image-container">
                 <img
-                  src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.photo}`}
+                  src={`/uploads/${item.photo}`}
                   alt={item.name}
                   className="cart-image"
                 />
@@ -88,7 +89,21 @@ export default function Cart() {
 
                 <span>{item.cartQuantity}</span>
 
-                <button onClick={() => dispatch(increaseQuantity(item._id))}>
+                <button
+                  onClick={() => {
+                    if (item.cartQuantity >= item.quantity) {
+                      Swal.fire({
+                        icon: "warning",
+                        title: "Out of Stock!",
+                        text: `Only ${item.quantity} items are available in stock.`,
+                        confirmButtonText: "OK",
+                        confirmButtonColor: "rgb(92, 60, 25)",
+                      });
+                      return;
+                    }
+
+                    dispatch(increaseQuantity(item._id));
+                  }}>
                   +
                 </button>
               </div>
@@ -152,7 +167,7 @@ export default function Cart() {
 
           <button
             className="continue-shopping"
-            onClick={() => (window.location.href = "/products")}>
+            onClick={() => navigate("/products")}>
             ← Continue Shopping
           </button>
         </div>

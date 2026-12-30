@@ -1,23 +1,39 @@
-import React from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
-import { useState } from "react";
-import { useEffect } from "react";
+import React, { useState, useEffect } from "react";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+
+import logo from "../assets/logo.png";
 import { logout } from "../app/authSlice";
+import { fetchWishlist } from "../app/wishListSlice";
 
 export default function Navbar() {
-  const { user } = useSelector((state) => state.auth);
+  const location = useLocation();
+
+  const isProductsPage = location.pathname === "/allproducts";
+  const { user, token } = useSelector((state) => state.auth);
+
+  const wishlistCount = useSelector(
+    (state) => state.wishlist.wishlistItems.length,
+  );
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  // Fetch wishlist after login and on page refresh
+  useEffect(() => {
+    if (token && user && user.role !== 1) {
+      dispatch(fetchWishlist());
+    }
+  }, [token, user, dispatch]);
 
   const handleLogOut = () => {
     dispatch(logout());
     navigate("/login");
   };
 
-  //scroll effect
+  // Scroll effect
   const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
@@ -28,20 +44,17 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const wishlistCount = useSelector(
-    (state) => state.wishlist.wishlistItems.length,
-  );
-
   return (
     <>
       <nav
         className={`navbar navbar-expand-lg fixed-top ${
           scrolled ? "navbar-scroll" : ""
-        }`}>
+        } ${isProductsPage ? "products-navbar" : ""}`}>
         <div className="container-fluid">
           <NavLink className="navbar-brand" to="/">
-            <img src={logo} alt="" />
+            <img src={logo} alt="Logo" />
           </NavLink>
+
           <button
             className="navbar-toggler"
             type="button"
@@ -56,20 +69,23 @@ export default function Navbar() {
               <span></span>
             </span>
           </button>
+
           <div className="collapse navbar-collapse" id="navbarSupportedContent">
             <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
               <li className="nav-item">
-                <NavLink className="nav-link " aria-current="page" to="/">
+                <NavLink className="nav-link" to="/">
                   Home
                 </NavLink>
               </li>
+
               <li className="nav-item">
-                <NavLink className="nav-link " to="/allproducts">
+                <NavLink className="nav-link" to="/allproducts">
                   Products
                 </NavLink>
               </li>
+
               <li className="nav-item">
-                <NavLink className="nav-link " to="/cart">
+                <NavLink className="nav-link" to="/cart">
                   Cart
                 </NavLink>
               </li>
@@ -81,6 +97,7 @@ export default function Navbar() {
                       Register
                     </NavLink>
                   </li>
+
                   <li className="nav-item">
                     <NavLink className="nav-link" to="/login">
                       Login
@@ -88,50 +105,48 @@ export default function Navbar() {
                   </li>
                 </>
               ) : (
-                <>
-                  <li className="nav-item dropdown">
-                    <a
-                      className="nav-link dropdown-toggle"
-                      href="#"
-                      role="button"
-                      data-bs-toggle="dropdown"
-                      aria-expanded="false">
-                      {user.name}
-                    </a>
+                <li className="nav-item dropdown">
+                  <a
+                    className="nav-link dropdown-toggle"
+                    href="#"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    {user.name}
+                  </a>
 
-                    <ul className="dropdown-menu dropdown-menu-end">
-                      <li>
-                        <NavLink
-                          className="dropdown-item"
-                          to={
-                            user.role === 1
-                              ? "/dashboard/admin"
-                              : "/dashboard/user"
-                          }>
-                          👤 Dashboard
-                        </NavLink>
-                      </li>
+                  <ul className="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <NavLink
+                        className="dropdown-item"
+                        to={
+                          user.role === 1
+                            ? "/dashboard/admin"
+                            : "/dashboard/user"
+                        }>
+                        👤 Dashboard
+                      </NavLink>
+                    </li>
 
+                    {user.role !== 1 && (
                       <li>
                         <NavLink className="dropdown-item" to="/wishlist">
                           ❤️ Wishlist ({wishlistCount})
                         </NavLink>
                       </li>
+                    )}
 
-                      <li>
-                        <hr className="dropdown-divider" />
-                      </li>
+                    <li>
+                      <hr className="dropdown-divider" />
+                    </li>
 
-                      <li>
-                        <NavLink
-                          className="dropdown-item"
-                          onClick={handleLogOut}>
-                          🚪 Logout
-                        </NavLink>
-                      </li>
-                    </ul>
-                  </li>
-                </>
+                    <li>
+                      <button className="dropdown-item" onClick={handleLogOut}>
+                        🚪 Logout
+                      </button>
+                    </li>
+                  </ul>
+                </li>
               )}
             </ul>
           </div>

@@ -201,3 +201,29 @@
     width: 300px;
   }
 }
+
+@media (max-width: 990px) {
+  .navbar {
+    /* background-color: brown; */
+    background: rgba(92, 60, 25, 0.474);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Navbar color only on AllProducts page */
+.products-navbar {
+  background: rgba(110, 69, 24, 0.818);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  height: 100px;
+}
+
+.products-navbar .nav-link,
+.products-navbar .navbar-brand {
+  color: #fff !important;
+}
+
+.products-navbar .navbar-toggler {
+  border-color: #fff;
+}

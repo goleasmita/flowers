@@ -9,7 +9,8 @@ export default function MyOrders() {
 
   const getOrders = async () => {
     try {
-      const token = localStorage.getItem("auth");
+      const savedAuth = JSON.parse(localStorage.getItem("auth") || "null");
+      const token = savedAuth?.token;
 
       const { data } = await axios.get(
         `${import.meta.env.VITE_API_ORDER}/my-orders`,
@@ -79,10 +80,7 @@ export default function MyOrders() {
               <div className="order-products">
                 {order.products.map((item) => (
                   <div className="order-product" key={item.product}>
-                    <img
-                      src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.photo}`}
-                      alt={item.name}
-                    />
+                    <img src={`/uploads/${product.photo}`} alt={item.name} />
 
                     <div>
                       <h5>{item.name}</h5>

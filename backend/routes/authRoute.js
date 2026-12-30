@@ -7,6 +7,10 @@ import {
   registerController,
   testController,
   updateUsersController,
+  getWishlistController,
+  addWishlistController,
+  removeWishlistController,
+  getCustomerWishlistController,
 } from "../controllers/authController.js";
 import { isAdmin, requireSignIn } from "../middlewares/authMiddleware.js";
 
@@ -27,5 +31,20 @@ router.put("/users/:id", requireSignIn, isAdmin, updateUsersController);
 
 //create
 router.post("/users", requireSignIn, isAdmin, createUserController);
+
+// CUSTOMER WISHLIST
+router.get("/wishlist", requireSignIn, getWishlistController);
+
+router.post("/wishlist/:productId", requireSignIn, addWishlistController);
+
+router.delete("/wishlist/:productId", requireSignIn, removeWishlistController);
+
+// ADMIN: VIEW CUSTOMER WISHLIST
+router.get(
+  "/users/:id/wishlist",
+  requireSignIn,
+  isAdmin,
+  getCustomerWishlistController,
+);
 
 export default router;

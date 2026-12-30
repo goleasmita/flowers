@@ -3,15 +3,28 @@ import userModel from "../models/userModel.js";
 
 export const requireSignIn = async (req, res, next) => {
   try {
-    const token = req.headers.authorization.split(" ")[1];
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+      return res.status(401).json({
+        success: false,
+        message: "Authentication token required",
+      });
+    }
+
+    const token = authHeader.split(" ")[1];
+
     const decode = JWT.verify(token, process.env.JWT_SECRET);
+
     req.user = decode;
+
     next();
   } catch (error) {
-    console.log(error);
-    res.status(401).send({
+    console.error("Authentication error:", error.message);
+
+    return res.status(401).json({
       success: false,
-      message: "Unauthorized",
+      message: "Invalid or expired token",
     });
   }
 };
@@ -19,19 +32,28 @@ export const requireSignIn = async (req, res, next) => {
 export const isAdmin = async (req, res, next) => {
   try {
     const user = await userModel.findById(req.user._id);
-    if (user.role !== 1) {
-      return res.status(401).send({
+
+    if (!user) {
+      return res.status(404).json({
         success: false,
-        message: "Unauthorized Access",
+        message: "User not found",
       });
-    } else {
-      next();
     }
+
+    if (user.role !== 1) {
+      return res.status(403).json({
+        success: false,
+        message: "Admin access required",
+      });
+    }
+
+    next();
   } catch (error) {
-    console.log(error);
-    res.status(500).send({
+    console.error("Admin verification error:", error);
+
+    return res.status(500).json({
       success: false,
-      message: "Unauthorized Access",
+      message: "Unable to verify admin access",
     });
   }
 };

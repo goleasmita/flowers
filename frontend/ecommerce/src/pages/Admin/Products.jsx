@@ -213,7 +213,7 @@ export default function Products() {
 
                   <td>
                     <img
-                      src={`http://localhost:8000/uploads/${product.photo}`}
+                      src={`/uploads/${product.photo}`}
                       alt={product.name}
                       className="product-image"
                     />

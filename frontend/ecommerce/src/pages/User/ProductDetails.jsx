@@ -1,13 +1,16 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import Swal from "sweetalert2";
+
+import { addToCart } from "../../app/cartSlice";
 import "./productdetail.css";
 
 export default function ProductDetails() {
   const { id } = useParams();
-
-  console.log("ID:", id);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const [product, setProduct] = useState(null);
 
@@ -21,13 +24,35 @@ export default function ProductDetails() {
         setProduct(data.product);
       }
     } catch (error) {
-      console.log(error);
+      console.log("Product fetch error:", error);
     }
   };
 
   useEffect(() => {
     getProduct();
-  }, []);
+  }, [id]);
+
+  const handleAddToCart = () => {
+    if (Number(product.quantity) <= 0) {
+      Swal.fire({
+        icon: "warning",
+        title: "Out of Stock!",
+        text: "This product is currently unavailable.",
+      });
+      return;
+    }
+
+    dispatch(addToCart(product));
+
+    Swal.fire({
+      toast: true,
+      position: "top-end",
+      icon: "success",
+      title: `${product.name} added to cart`,
+      showConfirmButton: false,
+      timer: 1500,
+    });
+  };
 
   if (!product) {
     return (
@@ -47,7 +72,7 @@ export default function ProductDetails() {
         <div className="col-lg-6">
           <div className="details-image-box">
             <img
-              src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${product.photo}`}
+              src={`/uploads/${product.photo}`}
               alt={product.name}
               className="details-image"
             />
@@ -61,11 +86,16 @@ export default function ProductDetails() {
 
           <h3 className="details-price">₹{product.price}</h3>
 
-          <p className="details-stock">Stock : {product.quantity}</p>
+          <p className="details-stock">Stock: {product.quantity}</p>
 
           <p className="details-description">{product.description}</p>
 
-          <button className="details-cart-btn">Add to Cart</button>
+          <button
+            className="details-cart-btn"
+            onClick={handleAddToCart}
+            disabled={Number(product.quantity) <= 0}>
+            {Number(product.quantity) <= 0 ? "Out of Stock" : "Add to Cart"}
+          </button>
         </div>
       </div>
     </div>

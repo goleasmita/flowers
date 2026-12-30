@@ -162,10 +162,7 @@ export default function Orders() {
                     <div
                       className="admin-product"
                       key={item._id || item.product}>
-                      <img
-                        src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.photo}`}
-                        alt={item.name}
-                      />
+                      <img src={`/uploads/${item.photo}`} alt={item.name} />
 
                       <div className="admin-product-info">
                         <strong>{item.name}</strong>

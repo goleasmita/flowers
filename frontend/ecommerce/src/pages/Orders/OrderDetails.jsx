@@ -159,10 +159,7 @@ export default function OrderDetails() {
 
           {order.products.map((item) => (
             <div className="detail-product" key={item.product}>
-              <img
-                src={`${import.meta.env.VITE_BACKEND_URL}/uploads/${item.photo}`}
-                alt={item.name}
-              />
+              <img src={`/uploads/${item.photo}`} alt={item.name} />
 
               <div>
                 <h4>{item.name}</h4>

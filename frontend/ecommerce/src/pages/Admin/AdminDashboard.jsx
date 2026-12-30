@@ -88,7 +88,7 @@ export default function AdminDashboard() {
     .reduce((total, order) => total + Number(order.totalAmount || 0), 0);
 
   // Recent orders
-  const recentOrders = orders.slice(0, 5);
+  const recentOrders = orders;
 
   // Status class
   const getStatusClass = (status) => {
