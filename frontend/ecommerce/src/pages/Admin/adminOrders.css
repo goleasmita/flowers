@@ -1,0 +1,295 @@
+/* =================================
+   ADMIN ORDERS
+================================= */
+
+.admin-orders-page {
+  min-height: 100vh;
+  background: #fffaf1;
+  padding: 40px 25px;
+  color: rgb(92, 60, 25);
+}
+
+.admin-orders-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.admin-orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.admin-orders-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.admin-orders-header p {
+  color: #80694e;
+  margin-top: 5px;
+}
+
+.order-count {
+  background: rgb(92, 60, 25);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 600;
+}
+
+/* ORDER CARD */
+
+.admin-order-card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 25px;
+  border: 1px solid #eee1cb;
+  box-shadow: 0 8px 25px rgba(92, 60, 25, 0.08);
+}
+
+/* HEADER */
+
+.admin-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee1cb;
+}
+
+.admin-order-header h3 {
+  margin: 0;
+  color: rgb(92, 60, 25);
+}
+
+.admin-order-header p {
+  margin: 5px 0 0;
+  color: #80694e;
+  font-size: 14px;
+}
+
+/* STATUS */
+
+.admin-status {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #efdfbbde;
+}
+
+.admin-status.delivered {
+  background: #d1e7dd;
+  color: #0f5132;
+}
+
+.admin-status.cancelled {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.admin-status.out-for-delivery {
+  background: #cfe2ff;
+  color: #084298;
+}
+
+.admin-status.processing {
+  background: #fff3cd;
+  color: #664d03;
+}
+
+/* CUSTOMER */
+
+.customer-section {
+  padding: 20px 0;
+  border-bottom: 1px solid #eee1cb;
+}
+
+.customer-section h4,
+.admin-products h4,
+.admin-address h4 {
+  color: rgb(92, 60, 25);
+  margin-bottom: 12px;
+}
+
+.customer-section p {
+  margin: 5px 0;
+  color: #6d5a43;
+}
+
+/* PRODUCTS */
+
+.admin-products {
+  padding: 20px 0;
+  border-bottom: 1px solid #eee1cb;
+}
+
+.admin-product {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+}
+
+.admin-product img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.admin-product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-product-info strong {
+  color: rgb(92, 60, 25);
+}
+
+.admin-product-info span {
+  color: #80694e;
+  font-size: 14px;
+}
+
+/* ADDRESS */
+
+.admin-address {
+  padding: 20px 0;
+  border-bottom: 1px solid #eee1cb;
+}
+
+.admin-address p {
+  margin: 4px 0;
+  color: #6d5a43;
+}
+
+/* PAYMENT */
+
+.admin-payment {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee1cb;
+}
+
+.admin-payment div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-payment span {
+  color: #80694e;
+  font-size: 13px;
+}
+
+.admin-payment strong {
+  color: rgb(92, 60, 25);
+}
+
+/* STATUS UPDATE */
+
+.status-update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.status-update label {
+  font-weight: 600;
+  color: rgb(92, 60, 25);
+}
+
+.status-update select {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #d8c7a8;
+  border-radius: 8px;
+  background: white;
+  color: rgb(92, 60, 25);
+  cursor: pointer;
+}
+
+.status-update select:focus {
+  outline: none;
+  border-color: rgb(92, 60, 25);
+  box-shadow: 0 0 0 3px rgba(92, 60, 25, 0.1);
+}
+
+/* EMPTY */
+
+.no-orders {
+  background: white;
+  border-radius: 18px;
+  padding: 70px 20px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(92, 60, 25, 0.08);
+}
+
+.no-orders h2 {
+  color: rgb(92, 60, 25);
+}
+
+.no-orders p {
+  color: #80694e;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .admin-orders-page {
+    padding: 25px 15px;
+  }
+
+  .admin-orders-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .admin-order-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .admin-payment {
+    flex-direction: column;
+  }
+
+  .status-update {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .status-update select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-order-card {
+    padding: 18px;
+  }
+
+  .admin-product img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .admin-product > strong {
+    font-size: 14px;
+  }
+}

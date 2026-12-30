@@ -1,0 +1,139 @@
+.products-page {
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* Heading */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-title {
+  color: rgb(74, 46, 16);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  color: #5b5b5b;
+}
+
+/* Add Button */
+
+.add-product-btn {
+  background: rgb(74, 46, 16);
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.add-product-btn:hover {
+  background: none;
+  color: rgb(74, 46, 16);
+}
+
+/* Card */
+
+.product-table-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Table */
+
+.product-table thead {
+  background: rgb(74, 46, 16) !important;
+  color: white !important;
+}
+
+.product-table th {
+  padding: 15px;
+  border: none;
+}
+
+.product-table td {
+  vertical-align: middle;
+}
+
+/* Hover */
+
+.product-table tbody tr:hover {
+  /* background: #fff8eb; */
+}
+
+/* Product Image */
+
+.product-image {
+  width: 70px;
+  height: 70px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid rgb(74, 46, 16);
+}
+
+.table > :not(caption) > * > * {
+  /* border-bottom: 1px solid; */
+}
+
+/* Modal */
+
+.product-modal-header {
+  background: rgb(74, 46, 16);
+}
+
+.modal-content {
+  border: none;
+  border-radius: 20px;
+}
+
+.modal-body input,
+.modal-body textarea {
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  padding: 12px;
+}
+
+.modal-body input:focus,
+.modal-body textarea:focus {
+  border-color: #efdfbb;
+  box-shadow: 0 0 0 0.2rem rgba(239, 223, 187, 0.4);
+}
+
+/* Save Button */
+
+.save-product-btn {
+  background: rgb(74, 46, 16) !important;
+  border: none !important;
+  padding: 10px 22px;
+}
+
+.save-product-btn:hover {
+  background: #efdfbb !important;
+  color: rgb(74, 46, 16) !important;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .product-table-card {
+    overflow-x: auto;
+  }
+}

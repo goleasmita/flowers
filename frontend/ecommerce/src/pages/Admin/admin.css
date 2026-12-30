@@ -1,0 +1,159 @@
+.admin-layout {
+  min-height: 100vh;
+  padding-top: 100px;
+}
+
+/* Menu */
+
+.admin-menu {
+  background: #c3b79a !important;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 25px;
+}
+
+.admin-menu-header {
+  background: rgb(74, 46, 16);
+  color: white;
+  padding: 15px;
+  text-align: center;
+  margin-bottom: 1px;
+}
+
+.menu-link {
+  padding: 18px 22px;
+  border: none !important;
+  color: rgb(74, 46, 16);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.menu-link:hover {
+  background: #efdfbb;
+  color: rgb(74, 46, 16);
+  padding-left: 30px;
+}
+
+.menu-link.active {
+  background: rgb(74, 46, 16) !important;
+  color: white !important;
+}
+
+/* Fixed Sidebar */
+.admin-sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
+}
+
+/* Dashboard */
+
+.dashboard-header h2 {
+  color: rgb(74, 46, 16);
+  font-weight: 700;
+}
+
+.dashboard-header p {
+  color: #e8e8e8;
+  font-size: 32px;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+  border: 2px solid transparent;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  border-color: #efdfbb;
+}
+
+.dashboard-card small {
+  color: #777;
+}
+
+.dashboard-card h2 {
+  color: rgb(74, 46, 16);
+  font-weight: 700;
+}
+
+.dashboard-icon {
+  width: 70px;
+  height: 70px;
+  background: #efdfbb;
+  color: rgb(74, 46, 16);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+}
+
+/* Table */
+
+.dashboard-table {
+  background: white;
+  border-radius: 20px;
+  overflow: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.table-title {
+  background: rgb(74, 46, 16);
+  color: white;
+  padding: 18px 25px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dashboard-table table {
+  margin-bottom: 0;
+}
+
+.dashboard-table thead {
+  background: #efdfbb;
+}
+
+.dashboard-table th {
+  color: rgb(74, 46, 16);
+}
+
+.dashboard-table tbody tr:hover {
+  background: #fff8ea;
+}
+
+/* Buttons */
+
+.btn-primary {
+  background: rgb(74, 46, 16);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #5f3c17;
+}
+
+.btn-success {
+  background: #7d9d5a;
+  border: none;
+}
+
+.btn-danger {
+  background: #b64d4d;
+  border: none;
+}
+
+/* Responsive */
+
+@media (max-width: 991px) {
+  .admin-menu {
+    margin-bottom: 25px;
+  }
+}
