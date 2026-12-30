@@ -1,14 +1,10 @@
-
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "frontend": {
-      "root": "frontend/ecommerce/"
+      "root": "frontend/ecommerce"
     },
     "backend": {
-      "root": "backend/",
-      "entrypoint": "server.js",
-      "framework": "express"
+      "root": "backend"
     }
   },
   "rewrites": [
