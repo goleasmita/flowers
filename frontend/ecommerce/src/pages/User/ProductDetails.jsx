@@ -72,9 +72,12 @@ export default function ProductDetails() {
         <div className="col-lg-6">
           <div className="details-image-box">
             <img
-              src={`/uploads/${product.photo}`}
+              src={
+                product.photo?.startsWith("http")
+                  ? product.photo
+                  : `/uploads/${product.photo}`
+              }
               alt={product.name}
-              className="details-image"
             />
           </div>
         </div>

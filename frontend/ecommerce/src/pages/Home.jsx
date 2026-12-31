@@ -1,4 +1,5 @@
 import React from "react";
+import { NavLink } from "react-router-dom";
 import "./home.css";
 import hero from "../assets/logo.png";
 import rose from "../assets/roses.jpg";
@@ -114,7 +115,9 @@ export default function Home() {
                 confidence.
               </p>
 
-              <button className="hero-btn">Explore Collection</button>
+              <NavLink className="hero-btn" to="/allproducts">
+                Explore Collection
+              </NavLink>
             </div>
           </div>
 
@@ -136,7 +139,9 @@ export default function Home() {
                 Architecture
               </h2>
 
-              <button className="story-btn">Discover our story →</button>
+              <NavLink className="story-btn" to="ourstory">
+                Discover our story →
+              </NavLink>
             </div>
 
             <div className="col-lg-6">

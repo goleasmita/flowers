@@ -21,6 +21,30 @@
   color: #5b5b5b;
 }
 
+/* Product Image */
+
+.product-image-container {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  padding: 5px;
+  background: #efdfbb;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 8px;
+  display: block;
+}
+
 /* Add Button */
 
 .add-product-btn {

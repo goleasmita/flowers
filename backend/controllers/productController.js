@@ -1,7 +1,23 @@
 import productModel from "../models/productModel.js";
+import cloudinary from "../config/cloudinary.js";
+
+// Upload image to Cloudinary
+const uploadImage = async (file) => {
+  const base64Image = `data:${file.mimetype};base64,${file.buffer.toString("base64")}`;
+
+  const result = await cloudinary.uploader.upload(base64Image, {
+    folder: "flowers-products",
+    resource_type: "image",
+  });
+
+  return result.secure_url;
+};
+
+// CREATE PRODUCT
 export const createProductsController = async (req, res) => {
   try {
     const { name, description, price, category, quantity } = req.body;
+
     if (!name || !description || !price || !category || !quantity) {
       return res.status(400).send({
         success: false,
@@ -16,14 +32,15 @@ export const createProductsController = async (req, res) => {
       });
     }
 
-    //create
+    const imageUrl = await uploadImage(req.file);
+
     const product = await productModel.create({
       name,
       description,
       category,
       quantity,
       price,
-      photo: req.file.filename,
+      photo: imageUrl,
     });
 
     res.status(201).send({
@@ -32,15 +49,16 @@ export const createProductsController = async (req, res) => {
       product,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Create product error:", error);
+
     res.status(500).send({
       success: false,
       message: "Error while creating product",
-      error,
     });
   }
 };
 
+// GET ALL PRODUCTS
 export const getProductsController = async (req, res) => {
   try {
     const products = await productModel.find({}).sort({ createdAt: -1 });
@@ -51,16 +69,16 @@ export const getProductsController = async (req, res) => {
       products,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Get products error:", error);
 
     res.status(500).send({
       success: false,
       message: "Error while fetching products",
-      error,
     });
   }
 };
 
+// UPDATE PRODUCT
 export const updateProductController = async (req, res) => {
   try {
     const { id } = req.params;
@@ -75,15 +93,15 @@ export const updateProductController = async (req, res) => {
       });
     }
 
-    product.name = name;
-    product.description = description;
-    product.price = price;
-    product.category = category;
-    product.quantity = quantity;
+    product.name = name ?? product.name;
+    product.description = description ?? product.description;
+    product.price = price ?? product.price;
+    product.category = category ?? product.category;
+    product.quantity = quantity ?? product.quantity;
 
-    // Update image only if a new image is uploaded
+    // Replace image only when a new image is uploaded
     if (req.file) {
-      product.photo = req.file.filename;
+      product.photo = await uploadImage(req.file);
     }
 
     await product.save();
@@ -94,15 +112,16 @@ export const updateProductController = async (req, res) => {
       product,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Update product error:", error);
+
     res.status(500).send({
       success: false,
       message: "Error while updating product",
-      error,
     });
   }
 };
 
+// DELETE PRODUCT
 export const deleteProductsController = async (req, res) => {
   try {
     const { id } = req.params;
@@ -121,20 +140,18 @@ export const deleteProductsController = async (req, res) => {
       message: "Product deleted successfully",
     });
   } catch (error) {
-    console.log(error);
+    console.error("Delete product error:", error);
+
     res.status(500).send({
       success: false,
       message: "Error while deleting product",
-      error,
     });
   }
 };
 
-//detailpage
+// GET SINGLE PRODUCT
 export const getSingleProductController = async (req, res) => {
   try {
-    console.log("ID:", req.params.id);
-
     const product = await productModel.findById(req.params.id);
 
     if (!product) {
@@ -149,12 +166,11 @@ export const getSingleProductController = async (req, res) => {
       product,
     });
   } catch (error) {
-    console.log(error);
+    console.error("Get single product error:", error);
 
     res.status(500).send({
       success: false,
       message: "Error while getting product",
-      error,
     });
   }
 };

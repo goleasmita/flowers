@@ -109,7 +109,11 @@ export default function WishList() {
                   <div className="wishlist-image-wrapper">
                     <Link to={`/product/${product._id}`}>
                       <img
-                        src={`/uploads/${product.photo}`}
+                        src={
+                          product.photo?.startsWith("http")
+                            ? product.photo
+                            : `/uploads/${product.photo}`
+                        }
                         alt={product.name}
                       />
                     </Link>

@@ -212,11 +212,17 @@ export default function Products() {
                   <td>{index + 1}</td>
 
                   <td>
-                    <img
-                      src={`/uploads/${product.photo}`}
-                      alt={product.name}
-                      className="product-image"
-                    />
+                    <div className="product-image-container">
+                      <img
+                        className="product-image"
+                        src={
+                          product.photo?.startsWith("http")
+                            ? product.photo
+                            : `/uploads/${product.photo}`
+                        }
+                        alt={product.name}
+                      />
+                    </div>
                   </td>
 
                   <td>{product.name}</td>

@@ -469,7 +469,11 @@ export default function AllProducts() {
                   <div className="shop-product-image">
                     <NavLink to={`/product/${product._id}`}>
                       <img
-                        src={`/uploads/${product.photo}`}
+                        src={
+                          product.photo?.startsWith("http")
+                            ? product.photo
+                            : `/uploads/${product.photo}`
+                        }
                         alt={product.name}
                       />
                     </NavLink>

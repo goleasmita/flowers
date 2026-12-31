@@ -159,8 +159,14 @@ export default function OrderDetails() {
 
           {order.products.map((item) => (
             <div className="detail-product" key={item.product}>
-              <img src={`/uploads/${item.photo}`} alt={item.name} />
-
+              <img
+                src={
+                  item.photo?.startsWith("http")
+                    ? item.photo
+                    : `/uploads/${item.photo}`
+                }
+                alt={item.name}
+              />
               <div>
                 <h4>{item.name}</h4>
 

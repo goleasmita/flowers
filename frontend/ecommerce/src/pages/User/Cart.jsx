@@ -66,9 +66,13 @@ export default function Cart() {
               {/* Product Image */}
               <div className="cart-image-container">
                 <img
-                  src={`/uploads/${item.photo}`}
-                  alt={item.name}
                   className="cart-image"
+                  src={
+                    item.photo?.startsWith("http")
+                      ? item.photo
+                      : `/uploads/${item.photo}`
+                  }
+                  alt={item.name}
                 />
               </div>
 

@@ -20,14 +20,18 @@ import OrderDetails from "./pages/Orders/OrderDetails";
 import MyOrders from "./pages/Orders/MyOrders";
 import CheckOut from "./pages/Orders/CheckOut";
 import WishList from "./pages/User/WishList";
+import OurStory from "./pages/OurStory/OurStory";
+import ScrollToTop from "./components/ScrollToTop";
 
 export default function App() {
   return (
     <>
       <BrowserRouter>
+        <ScrollToTop />
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/ourstory" element={<OurStory />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route path="/allproducts" element={<AllProducts />} />
