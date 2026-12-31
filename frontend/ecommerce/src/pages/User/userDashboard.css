@@ -4,8 +4,9 @@
 
 .user-dashboard {
   min-height: 100vh;
-  background: #c7b79b;
-  padding: 45px 20px;
+  /* background: #c7b79b; */
+  /* padding: 45px 20px; */
+  padding-top: 130px;
   color: rgb(92, 60, 25);
 }
 

@@ -9,7 +9,9 @@ import { fetchWishlist } from "../app/wishListSlice";
 export default function Navbar() {
   const location = useLocation();
 
-  const isProductsPage = location.pathname === "/allproducts";
+  const isProductsPage = ["/allproducts", "/products"].includes(
+    location.pathname,
+  );
   const { user, token } = useSelector((state) => state.auth);
 
   const wishlistCount = useSelector(

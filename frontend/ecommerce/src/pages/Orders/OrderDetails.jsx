@@ -121,7 +121,9 @@ export default function OrderDetails() {
 
         <h1>Order #{order._id.slice(-6).toUpperCase()}</h1>
 
-        <p>Placed on {new Date(order.createdAt).toLocaleDateString()}</p>
+        <p style={{ color: "#F7ECDA" }}>
+          Placed on {new Date(order.createdAt).toLocaleDateString()}
+        </p>
 
         {/* STATUS */}
 

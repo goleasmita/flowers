@@ -85,7 +85,7 @@ export default function UserDashboard() {
   }
 
   return (
-    <div className="user-dashboard pt-5">
+    <div className="user-dashboard ">
       {/* HEADER */}
 
       <div className="dashboard-container">
@@ -101,7 +101,7 @@ export default function UserDashboard() {
             </p>
           </div>
 
-          <div className="dashboard-flower">🌷</div>
+         
         </div>
 
         {/* STATS */}
@@ -233,7 +233,7 @@ export default function UserDashboard() {
 
         {/* PROFILE */}
 
-        <div className="dashboard-profile">
+        <div className="dashboard-profile mb-3">
           <div>
             <h2>My Profile</h2>
 

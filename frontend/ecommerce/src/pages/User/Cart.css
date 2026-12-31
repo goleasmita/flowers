@@ -22,7 +22,7 @@
 .cart-header p {
   color: rgb(92, 60, 25);
   opacity: 0.75;
-  font-size: 16px;
+  font-size: 28px;
 }
 
 /* Main container */
@@ -88,7 +88,7 @@
   color: rgb(92, 60, 25);
   padding: 4px 10px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .cart-price {

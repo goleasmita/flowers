@@ -712,7 +712,7 @@
 
 .orders-page {
   min-height: 100vh;
-  background: #e6cfb1;
+  background: #7d502d12;
   padding: 65px 6%;
   color: rgb(92, 60, 25);
 }
@@ -734,7 +734,7 @@
   font-size: 20px;
   letter-spacing: 3px;
   font-weight: 700;
-  color: #a1845c;
+  color: #e6dbcb;
   margin-bottom: 12px;
 }
 
@@ -746,7 +746,7 @@
 }
 
 .orders-heading p {
-  color: #927c61;
+  color: #f7f2eb;
   font-size: 29px;
 }
 
@@ -977,8 +977,8 @@
 }
 
 .orders-footer p {
-  color: #927c61;
-  font-size: 20px;
+  color: #f7f2eb;
+  font-size: 26px;
 }
 
 .orders-footer a {
